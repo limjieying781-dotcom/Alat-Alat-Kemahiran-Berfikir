@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alat-Alat Kemahiran Berfikir dalam Matematik</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+}
+
+html, body {
+    width: 800px;
+    min-height: 500px;
+    height: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: #f0f4f8;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 30px 0;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* ── Header ── */
+.header {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+.header h1 {
+    color: #0f172a;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+.header h4 {
+    color: #64748b;
+    font-weight: 600;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+.header p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: justify;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+/* ── 卡片主体 ── */
+.flip-card {
+    width: 340px;
+    height: 220px;
+    perspective: 1200px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.12),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* ── 正面 ── */
+.flip-card-front {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #fff;
+}
+
+/* Colors */
+.flip-card-front.purple { background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 50%, #5B21B6 100%); }
+.flip-card-front.orange { background: linear-gradient(135deg, #EA580C 0%, #C2410C 50%, #9A3412 100%); }
+.flip-card-front.teal { background: linear-gradient(135deg, #0D9488 0%, #0F766E 50%, #115E59 100%); }
+.flip-card-front.navy { background: linear-gradient(135deg, #1E3A8A 0%, #172554 50%, #0f172a 100%); }
+.flip-card-front.amber { background: linear-gradient(135deg, #D97706 0%, #B45309 50%, #92400E 100%); }
+.flip-card-front.pink { background: linear-gradient(135deg, #DB2777 0%, #BE185D 50%, #9D174D 100%); }
+
+.flip-card-front .icon {
+    font-size: 48px;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+
+.flip-card-front h2 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.flip-card-front p {
+    margin-top: 10px;
+    font-size: 13px;
+    opacity: 0.8;
+    letter-spacing: 0.5px;
+}
+
+/* ── 背面 ── */
+.flip-card-back {
+    background: #ffffff;
+    color: #1e293b;
+    transform: rotateY(180deg);
+    padding: 20px 22px;
+    overflow-y: auto;
+    border: 2px solid #e2e8f0;
+}
+
+.flip-card-back::-webkit-scrollbar {
+    width: 4px;
+}
+.flip-card-back::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+}
+
+/* Back Title Colors */
+.flip-card-back.purple-accent h3 { color: #6D28D9; }
+.flip-card-back.orange-accent h3 { color: #C2410C; }
+.flip-card-back.teal-accent h3 { color: #0F766E; }
+.flip-card-back.navy-accent h3 { color: #1E3A8A; }
+.flip-card-back.amber-accent h3 { color: #B45309; }
+.flip-card-back.pink-accent h3 { color: #BE185D; }
+
+.flip-card-back h3 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.flip-card-back p {
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    color: #334155;
+}
+
+.flip-card-back strong {
+    color: #0f172a;
+    font-weight: 700;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header / Pengenalan -->
+    <div class="header">
+        <h1>Alat-Alat Kemahiran Berfikir</h1>
+        <h4>(Aplikasi dalam Matematik)</h4>
+        <p>Alat-alat kemahiran berfikir bertindak sebagai "pemudah cara minda" (thinking facilitator) yang membantu kita mengorganisasi maklumat secara visual dan sistematik. Penggunaan alat ini dapat mengurangkan beban kognitif, memudahkan proses menganalisis data, dan menyelesaikan masalah Matematik yang berstruktur dengan lebih berkesan.</p>
+    </div>
+
+    <!-- 1. Peta Minda -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front purple">
+                <div class="icon">🧠</div>
+                <h2>Peta Minda</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back purple-accent">
+                <h3>Peta Minda (Tony Buzan)</h3>
+                <p>
+                    Alat visual bercabang dari satu pusat idea. Merangsang hemisfera otak (logik & kreativiti).<br><br>
+                    <strong>Struktur:</strong> Idea utama di tengah. Cabang utama ke pusat idea, cabang sekunder ke cabang utama.<br><br>
+                    <strong>Contoh Matematik:</strong><br>
+                    Pusat: "Unit Masa". Cabang 1 (biru): Jam, Cabang 2 (merah): Minit, Cabang 3 (hijau): Saat. Tulis fakta penukaran (x60) dan lukis jam kecil untuk merangsang ingatan.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Pengurusan Grafik -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front orange">
+                <div class="icon">📊</div>
+                <h2>Pengurusan Grafik</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back orange-accent">
+                <h3>Pengurusan Grafik</h3>
+                <p>
+                    Alat visual seperti jadual, carta alir, atau rajah Venn yang menyusun maklumat secara teratur.<br><br>
+                    <strong>Fungsi:</strong> Mengurangkan beban kognitif kerana maklumat diringkaskan dalam bentuk visual yang mudah diproses.<br><br>
+                    <strong>Contoh Matematik:</strong><br>
+                    Menggunakan "Carta Banding Beza" untuk membandingkan ciri "Sistem 12 Jam" (pagi/petang) dan "Sistem 24 Jam" (00:00 hingga 23:59) bagi rujukan pantas.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Peta i-Think -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front teal">
+                <div class="icon">🗺️</div>
+                <h2>Peta i-Think</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back teal-accent">
+                <h3>Peta i-Think (David Hyerle)</h3>
+                <p>
+                    Inisiatif KPM adaptasi dari Thinking Maps. Lapan jenis peta untuk fungsi berfikir berbeza.<br><br>
+                    <strong>Contoh Matematik:</strong><br>
+                    - <strong>Peta Bulatan:</strong> Definisi "1 Jam" (60 minit, 3600 saat, 1/24 hari).<br>
+                    - <strong>Peta Pokok:</strong> Kategori Masa Laluan (detik, minit, jam) vs Masa Takwim (hari, minggu, bulan, tahun).<br>
+                    - <strong>Peta Alir:</strong> Urutan langkah pengiraan (Tukar jam -> Tambah minit -> Tulis jawapan).<br>
+                    - <strong>Peta Pelbagai Alir:</strong> Sebab & akibat (Tayar bas pecah -> Bas tiba lewat 30 minit).
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. Carta Radar -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front navy">
+                <div class="icon">🕸️</div>
+                <h2>Carta Radar</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back navy-accent">
+                <h3>Carta Radar</h3>
+                <p>
+                    Graf berbentuk jejari (labah-labah) untuk menilai dan membandingkan pelbagai aspek secara serentak. Berguna sebagai alat penilaian kendiri.<br><br>
+                    <strong>Fungsi:</strong> Melihat tahap pencapaian secara holistik, mengenal pasti kekuatan, dan memperbaiki kelemahan.<br><br>
+                    <strong>Contoh Matematik:</strong><br>
+                    4 paksi: (1) Membaca Jam, (2) Menukar Unit Masa, (3) Selesaikan Soalan Cerita, (4) Membaca Jadual Waktu. Murid tanda markah (1-10) pada setiap paksi untuk lihat penguasaan keseluruhan.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Enam Topi Pemikiran -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front amber">
+                <div class="icon">🎩</div>
+                <h2>6 Topi Pemikiran</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back amber-accent">
+                <h3>Enam Topi Pemikiran (Edward de Bono)</h3>
+                <p>
+                    Pendekatan melihat isu dari pelbagai perspektif. <strong>Isu:</strong> Waktu sekolah ditukar ke 8:30 pagi.<br>
+                    ⚪ <strong>Putih (Fakta):</strong> Sekolah 1 jam lebih lewat.<br>
+                    🔴 <strong>Merah (Perasaan):</strong> Gembira, boleh tidur cukup.<br>
+                    ⚫ <strong>Hitam (Risiko):</strong> Jalan jem lewat petang, pulang lewat.<br>
+                    🟡 <strong>Kuning (Kebaikan):</strong> Murid lebih segar, fokus, tak mengantuk.<br>
+                    🟢 <strong>Hijau (Kreatif):</strong> Wujudkan Kelab Matematik Pagi.<br>
+                    🔵 <strong>Biru (Kawalan):</strong> Baik untuk kesihatan mental murid.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. CoRT 3 -->
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front pink">
+                <div class="icon">💡</div>
+                <h2>CoRT 3</h2>
+                <p>Klik atau Tunding</p>
+            </div>
+            <div class="flip-card-back pink-accent">
+                <h3>CoRT 3 (Edward de Bono)</h3>
+                <p>
+                    Memberi tumpuan kepada pemikiran kreatif dan penjanaan alternatif.<br><br>
+                    <strong>Teknik APC (Alternatives, Possibilities, Choices):</strong> Mencari pelbagai jalan penyelesaian. Contoh: "Cara tak lewat ke sekolah" (jam penggera, tidur awal, sediakan baju malam, ibu kejutkan, jalan pintas).<br><br>
+                    <strong>Teknik OPV (Other People's Views):</strong> Pandangan isu "Bas lewat": Murid (penat menunggu), Driver (jalan jem), Cikgu (PdPc terganggu).<br><br>
+                    <strong>Penyoalan:</strong> Soalan "Bagaimana jika...?" Contoh: "Bagaimana jika 1 jam = 100 minit?"
+                </p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.querySelectorAll('.flip-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+        this.classList.toggle('flipped');
+    });
+});
+</script>
+
+</body>
+</html>
